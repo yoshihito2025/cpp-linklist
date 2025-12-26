@@ -1,24 +1,34 @@
 #include <iostream>
+#include <memory>
+#include <utility>
 
-class Rectangle {
+class Node {
 public:
-  Rectangle(int w, int h) : width(w), height(h) {}
-  int area() const { return width * height; }
+  Node(int data) : data_(data), next_(nullptr) {}
+  void SetNext(std::unique_ptr<Node> next) { next_ = std::move(next); }
+  Node *GetNext() const { return next_.get(); }
+  int GetData() const { return data_; }
 
 private:
-  int width;
-  int height;
+  int data_;
+  std::unique_ptr<Node> next_;
 };
 
-class Square : public Rectangle {
-public:
-  Square(int side) : Rectangle(side, side) {}
-};
+void PrintList(const Node *head) {
+  const Node *current = head;
+  while (current != nullptr) {
+    std::cout << current->GetData() << std::endl;
+    current = current->GetNext();
+  }
+  std::cout << "-----" << std::endl;
+}
 
 int main() {
-  Rectangle rect(5, 3);
-  std::cout << "Area of rectangle: " << rect.area() << std::endl;
-  Square sq(8);
-  std::cout << "Area of square: " << sq.area() << std::endl;
+  std::unique_ptr<Node> head(new Node(10));
+  std::unique_ptr<Node> second(new Node(20));
+  std::unique_ptr<Node> third(new Node(30));
+  second->SetNext(std::move(third));
+  head->SetNext(std::move(second));
+  PrintList(head.get());
   return 0;
 }
