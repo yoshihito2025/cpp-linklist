@@ -16,7 +16,7 @@ private:
 
 void PrintList(const Node *head) {
   const Node *current = head;
-  while (current != nullptr) {
+  while (current) {
     std::cout << current->GetData() << std::endl;
     current = current->GetNext();
   }
